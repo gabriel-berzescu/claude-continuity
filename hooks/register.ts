@@ -321,7 +321,8 @@ async function writeIndex($: EngineInterface, j: Journal, pages: readonly string
   const last = pages[pages.length - 1]
   if (!first || !last) return
   const mark = `- \`${j.id}\``
-  const line = `${mark} · ${await $.session.cwd()} · ${dayOf(first)} to ${dayOf(last)} · ${pages.length} page${pages.length > 1 ? 's' : ''} · latest: ${title ?? 'untitled'}`
+  // The project root, not the directory of the moment: a shell `cd` late in a session must not rename where it lived.
+  const line = `${mark} · ${await $.session.root()} · ${dayOf(first)} to ${dayOf(last)} · ${pages.length} page${pages.length > 1 ? 's' : ''} · latest: ${title ?? 'untitled'}`
   const file = join(j.root, 'INDEX.md')
   const lines = ((await $.fs.exists(file)) ? await $.fs.read(file) : INDEX_HEAD).replace(/\n+$/, '').split('\n')
   const at = lines.findIndex((l) => l.startsWith(mark))
@@ -340,7 +341,7 @@ async function savePage($: EngineInterface, text: string, why: string): Promise<
   const name = `page-${stamp()}.md`
   const file = join(j.dir, name)
   const p = await paths($)
-  const header = `<!-- journal page, session ${j.id}, ${why}, ${new Date().toISOString()}; folder: ${await $.session.cwd()}; transcript: ${p.transcript ?? 'unknown'} -->\n\n`
+  const header = `<!-- journal page, session ${j.id}, ${why}, ${new Date().toISOString()}; folder: ${await $.session.root()}; transcript: ${p.transcript ?? 'unknown'} -->\n\n`
   await $.fs.write(file, header + page + '\n')
   const title = titleOf(page)
   const pages = [...new Set([...(await pagesIn($, j.dir)), name])].sort()

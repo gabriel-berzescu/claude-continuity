@@ -20,7 +20,7 @@ When a conversation fills the context window, Claude Code compacts it: everythin
 4. **A page of a journal, for someone who was not there.** The handoff note is addressed to the same session a moment later. In the same reply, below the note, Claude writes a second and separate document for another reader: a different Claude session, or this one many compactions on, with nothing but the page. It says what happened in the stretch since the page before it, what exists now and where, what was learned, what it was like, and what was left open, with absolute dates and every name explained.
    - One page per compaction, under `~/.claude/journal/<session id>/page-<time>.md`.
    - When a month is over, its pages are put together into `month-YYYY-MM.md`, once, by one request over the pages alone. The pages stay. A session's months hold that session only: sessions are never mixed.
-   - `~/.claude/journal/INDEX.md` lists the sessions: folder, days, number of pages, latest title.
+   - `~/.claude/journal/INDEX.md` lists the sessions: project folder (where the session started, not where a later `cd` took it), days, number of pages, latest title.
    - Once the index exists, one line of the system prompt tells every session where the journal is, since a journal nobody is told about is written for nobody.
 
    The journal stays on the machine: nothing is sent anywhere, and the page is asked to hold no password, token or key.

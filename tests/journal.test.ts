@@ -27,7 +27,8 @@ function engine(on: On, reply: string, seed: Record<string, string> = {}) {
   const forks: string[] = []
   const completions: { model: string; system: string; prompt: string }[] = []
   on('session.id', () => ({ value: 'sess-1' }))
-  on('session.cwd', () => ({ value: 'C:\\work\\demo' }))
+  // a shell `cd` has moved the session's directory; its project root is still where it started
+  on('session.cwd', () => ({ value: 'C:\\work\\demo\\elsewhere' }))
   on('session.root', () => ({ value: 'C:\\work\\demo' }))
   on('session.model', () => ({ value: 'claude-test-1' }))
   on('session.messages', () => ({ value: CHAT }))
